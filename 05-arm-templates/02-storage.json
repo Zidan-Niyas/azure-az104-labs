@@ -8,11 +8,15 @@
     {
         "type": "Microsoft.Storage/storageAccounts",
         "apiVersion": "2026-09-01",
-        "name": "stdevappeus2002",
+        "name": "[concat(copyIndex(), 'stdevappeus2002')]",
         "kind": "StorageV2",
         "location": "eastus",
         "sku": {
             "name": "Standard_LRS"
+        },
+        "copy": {
+            "name": "storageCopy",
+            "count": 3
         }
     }
   ],

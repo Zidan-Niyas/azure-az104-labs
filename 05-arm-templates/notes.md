@@ -12,3 +12,7 @@
     - New-AzResourceGroupDeployment -ResourceGroupName {rgname}-dev-eus -TemplateFile {filename}
 2. Using Template Deployment service in Azure UI
     - Create a template deployment and add your custom template file
+
+### How to create multiple copies of the resource from the same template file
+- Add the copy parameter to the resources section with name and count, and change the name of the resource to be dynamic
+- eg:- we can create 3 storage accounts using the same template deployment
