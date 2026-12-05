@@ -20,13 +20,19 @@
                 {
                     "name": "snet-az104-dev-eus-01",
                     "properties": {
-                        "addressPrefix": "10.0.0.0/24"
+                        "addressPrefix": "10.0.0.0/24",
+                        "networkSecurityGroup": {
+                            "id": "[resourceId('Microsoft.Network/networkSecurityGroups', 'nsg-az104-dev-eus-01')]"
+                        }
                     }
                 },
                 {
                     "name": "snet-az104-dev-eus-02",
                     "properties": {
-                        "addressPrefix": "10.0.1.0/24"
+                        "addressPrefix": "10.0.1.0/24",
+                        "networkSecurityGroup": {
+                            "id": "[resourceId('Microsoft.Network/networkSecurityGroups', 'nsg-az104-dev-eus-01')]"
+                        }
                     }
                 }
 
