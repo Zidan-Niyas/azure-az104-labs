@@ -1,0 +1,57 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": { },
+  "variables": { 
+    "nsgname": "nsg-az104-dev-eus-01",
+    "rulesshName": "in-allow-ssh-admin",
+    "rulesshPriority": 300,
+    "sshPort": 22,
+    "rulehttpName": "in-allow-http-from-internet-to-10-0-0-4",
+    "rulehttpPriority": 400,
+    "httpPort": 80,
+    "svgTagInternet": "Internet",
+    "httpDestIP": "10.0.0.4"
+  },
+  "functions": [ ],
+  "resources": [ 
+    {
+        "type": "Microsoft.Network/networkSecurityGroups",
+        "apiVersion": "2026-05-01",
+        "name": "[variables('nsgname')]",
+        "location": "[resourceGroup().location]",
+        "properties": {
+            "securityRules": [
+                {
+                    "name": "[variables('rulesshName')]",
+                    "properties": {
+                        "priority": "[variables('rulesshPriority')]",
+                        "protocol": "Tcp",
+                        "access": "Allow",
+                        "direction": "Inbound",
+                        "sourceAddressPrefix": "*",
+                        "sourcePortRange": "*",
+                        "destinationAddressPrefix": "*",
+                        "destinationPortRange": "[variables('sshPort')]"
+                    }
+                },
+                {
+                    "name": "[variables('rulehttpName')]",
+                    "properties": {
+                        "priority": "[variables('rulehttpPriority')]",
+                        "protocol": "Tcp",
+                        "access": "Allow",
+                        "direction": "Inbound",
+                        "sourceAddressPrefix": "[variables('svgTagInternet')]",
+                        "sourcePortRange": "*",
+                        "destinationAddressPrefix": "[variables('httpDestIP')]",
+                        "destinationPortRange": "[variables('httpPort')]"
+                    }
+                }
+            ]
+        }
+
+    }
+  ],
+  "outputs": { }
+}
