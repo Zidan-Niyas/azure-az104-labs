@@ -1,0 +1,38 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": { },
+  "variables": { },
+  "functions": [ ],
+  "resources": [ 
+    {
+        "type": "Microsoft.Network/virtualNetworks",
+        "apiVersion": "2026-05-01",
+        "name": "vnet-az104-dev-eus",
+        "location": "eastus",
+        "properties": {
+            "addressSpace": {
+                "addressPrefixes": [ 
+                    "10.0.0.0/16" 
+                ]
+            },
+            "subnets": [
+                {
+                    "name": "snet-az104-dev-eus-01",
+                    "properties": {
+                        "addressPrefix": "10.0.0.0/24"
+                    }
+                },
+                {
+                    "name": "snet-az104-dev-eus-02",
+                    "properties": {
+                        "addressPrefix": "10.0.1.0/24"
+                    }
+                }
+
+            ]
+        }
+    }
+  ],
+  "outputs": { }
+}
