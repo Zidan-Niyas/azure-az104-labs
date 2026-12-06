@@ -16,3 +16,10 @@
 ### How to create multiple copies of the resource from the same template file
 - Add the copy parameter to the resources section with name and count, and change the name of the resource to be dynamic
 - eg:- we can create 3 storage accounts using the same template deployment
+
+### Setting up the resources required for a VM
+1. Resource group
+2. Vnet with a subnet
+3. Network interface Card (NIC) attached to the subnet
+4. Public IP address attached to the NIC
+5. Network Security Group attached to the subnet
