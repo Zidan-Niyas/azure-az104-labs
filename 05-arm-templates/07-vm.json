@@ -1,0 +1,177 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": { },
+  "variables": { 
+    "nsgname": "nsg-az104-dev-eus-01",
+    "rulesshName": "in-allow-ssh-admin",
+    "rulesshPriority": 300,
+    "sshPort": 22,
+    "rulehttpName": "in-allow-http-from-internet-to-10-0-0-4",
+    "rulehttpPriority": 400,
+    "httpPort": 80,
+    "svgTagInternet": "Internet",
+    "httpDestIP": "10.0.0.4"
+  },
+  "functions": [ ],
+  "resources": [ 
+    {
+        "type": "Microsoft.Storage/storageAccounts",
+        "apiVersion": "2026-09-01",
+        "name": "stdevappeus2002",
+        "kind": "StorageV2",
+        "location": "eastus",
+        "sku": {
+            "name": "Standard_LRS"
+        }
+    },
+    {
+        "type": "Microsoft.Network/virtualNetworks",
+        "apiVersion": "2026-05-01",
+        "name": "vnet-az104-dev-eus",
+        "location": "eastus",
+        "properties": {
+            "addressSpace": {
+                "addressPrefixes": [ 
+                    "10.0.0.0/16" 
+                ]
+            },
+            "subnets": [
+                {
+                    "name": "snet-az104-dev-eus-01",
+                    "properties": {
+                        "addressPrefix": "10.0.0.0/24",
+                        "networkSecurityGroup": {
+                            "id": "[resourceId('Microsoft.Network/networkSecurityGroups', 'nsg-az104-dev-eus-01')]"
+                        }
+                    }
+                },
+                {
+                    "name": "snet-az104-dev-eus-02",
+                    "properties": {
+                        "addressPrefix": "10.0.1.0/24",
+                        "networkSecurityGroup": {
+                            "id": "[resourceId('Microsoft.Network/networkSecurityGroups', 'nsg-az104-dev-eus-01')]"
+                        }
+                    }
+                }
+
+            ]
+        }
+    },
+    {
+        "type": "Microsoft.Network/publicIPAddresses",
+        "apiVersion": "2026-05-01",
+        "name": "pip-az104-dev-eus-01",
+        "location": "[resourceGroup().location]",
+        "sku": {
+            "name": "Standard"
+        },
+        "properties": {
+            "publicIPAllocationMethod": "Static"
+        }
+    },
+    {
+        "type": "Microsoft.Network/networkInterfaces",
+        "apiVersion": "2026-05-01",
+        "name": "nic-az104-dev-eus-01",
+        "location": "[resourceGroup().location]",
+        "properties": {
+            "ipConfigurations": [
+                {
+                    "name": "ipconfig-web-01",
+                    "properties": {
+                        "privateIPAllocationMethod": "Dynamic",
+                        "subnet": {
+                            "id": "[resourceId('Microsoft.Network/virtualNetworks/subnets', 'vnet-az104-dev-eus', 'snet-az104-dev-eus-01')]"
+                        },
+                        "publicIPAddress": {
+                            "id": "[resourceId('Microsoft.Network/publicIPAddresses', 'pip-az104-dev-eus-01')]"
+                        }
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "type": "Microsoft.Network/networkSecurityGroups",
+        "apiVersion": "2026-05-01",
+        "name": "[variables('nsgname')]",
+        "location": "[resourceGroup().location]",
+        "properties": {
+            "securityRules": [
+                {
+                    "name": "[variables('rulesshName')]",
+                    "properties": {
+                        "priority": "[variables('rulesshPriority')]",
+                        "protocol": "Tcp",
+                        "access": "Allow",
+                        "direction": "Inbound",
+                        "sourceAddressPrefix": "*",
+                        "sourcePortRange": "*",
+                        "destinationAddressPrefix": "*",
+                        "destinationPortRange": "[variables('sshPort')]"
+                    }
+                },
+                {
+                    "name": "[variables('rulehttpName')]",
+                    "properties": {
+                        "priority": "[variables('rulehttpPriority')]",
+                        "protocol": "Tcp",
+                        "access": "Allow",
+                        "direction": "Inbound",
+                        "sourceAddressPrefix": "[variables('svgTagInternet')]",
+                        "sourcePortRange": "*",
+                        "destinationAddressPrefix": "[variables('httpDestIP')]",
+                        "destinationPortRange": "[variables('httpPort')]"
+                    }
+                }
+            ]
+        }
+    },
+    {
+        "type": "Microsoft.Compute/virtualMachines",
+        "apiVersion": "2025-04-01",
+        "name": "vm-az104-dev-eus-01",
+        "location": "[resourceGroup().location]",
+        "properties": {
+            "hardwareProfile": {
+                "vmSize": "Standard_F1als_v7"
+            },
+            "osProfile": {
+                "computerName": "vm-az104-dev-eus-01",
+                "adminUsername": "linuxadmin",
+                "adminPassword": "Zidanthegod@war"
+            },
+            "storageProfile": {
+                "imageReference": {
+                    "publisher": "Canonical",
+                    "offer": "ubuntu-24_04-lts",
+                    "sku": "server",
+                    "version": "latest"
+                },
+                "osDisk": {
+                    "name": "osdisk-vm-dev-eus-01",
+                    "caching": "ReadWrite",
+                    "createOption": "FromImage"
+                }
+            },
+            "networkProfile": {
+                "networkInterfaces": [
+                    {
+                        "id": "[resourceId('Microsoft.Network/networkInterfaces', 'nic-az104-dev-eus-01')]"
+                    }
+                ]
+            },
+            "diagnosticsProfile": {
+                "bootDiagnostics": {
+                    "enabled": true,
+                    "storageUri": "[reference(resourceId('Microsoft.Storage/storageAccounts', 'stdevappeus2002'), '2026-09-01').primaryEndpoints.blob]"
+                }
+            }
+        }
+    }
+  ],
+
+  "outputs": { }
+}

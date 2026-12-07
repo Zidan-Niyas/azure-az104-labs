@@ -23,3 +23,4 @@
 3. Network interface Card (NIC) attached to the subnet
 4. Public IP address attached to the NIC
 5. Network Security Group attached to the subnet
+6. Storage account (for boot diagnosics)
