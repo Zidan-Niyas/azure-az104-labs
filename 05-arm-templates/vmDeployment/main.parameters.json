@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "vmName": { "value": "vm-az104-dev-eus-01" },
+    "adminUsername": { "value": "linuxadmin" },
+    "osDiskName": { "value": "osdisk-vm-dev-eus-01" },
+    "networkInterfaceName": { "value": "nic-az104-dev-eus-01" },
+    "publicIpAddressName": { "value": "pip-az104-dev-eus-01" }
+  },
+  "variables": { },
+  "functions": [ ],
+  "resources": [ ],
+  "outputs": { }
+}

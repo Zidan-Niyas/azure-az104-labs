@@ -17,10 +17,8 @@
             }
     },
     "adminPassword": {
-        "type": "secureString",
-        "metadata": {
-            "description": "Admin password for the virtual machine."
-        }
+        "type": "securestring",
+        "metadata": { "description": "Admin password for the VM " }
     },
     "osDiskName": {
         "type": "string",
