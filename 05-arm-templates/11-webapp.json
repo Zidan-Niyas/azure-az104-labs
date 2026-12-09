@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": { },
+  "variables": { },
+  "functions": [ ],
+  "resources": [ 
+    {
+        "type": "Microsoft.Web/serverfarms",
+        "apiVersion": "2025-03-01",
+        "kind": "linux",
+        "name": "asp-web-dev-plan-01",
+        "location": "eastus2",
+        "sku": {
+            "name": "F1",
+            "capacity": 1
+        },
+        "properties": {
+            "name": "asp-web-dev-plan-01",
+            "reserved": true
+        }
+    },
+    {
+        "type": "Microsoft.Web/sites",
+        "apiVersion": "2025-03-01",
+        "name": "web-dev-app-01",
+        "location": "eastus2",
+        "dependsOn": [
+            "[resourceId('Microsoft.Web/serverfarms', 'asp-web-dev-plan-01')]"
+        ],
+        "kind": "app,linux",
+        "properties": {
+            "name": "web-dev-app-01",
+            "serverFarmId": "[resourceId('Microsoft.Web/serverfarms', 'asp-web-dev-plan-01')]",
+            "siteConfig": {
+                "linuxFxVersion": "PHP|8.3"
+            }
+        }
+    }
+  ],
+  "outputs": { }
+}
