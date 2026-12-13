@@ -1,4 +1,4 @@
-# exam-shaped builds by domain:
+# exam-shaped builds by domain
 
 1. Identity and governance: a management group hierarchy with a Policy assignment (a deny policy, plus a tag-inheritance modify policy), a custom RBAC role, a resource lock, and RBAC at different scopes. Test what each one actually blocks. Also try a dynamic group and a guest user.
 

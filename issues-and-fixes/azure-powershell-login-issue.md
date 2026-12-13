@@ -5,7 +5,7 @@
 I couldn't connect Azure PowerShell to my subscription and create resources from the terminal. Three problems were stacked on top of each other:
 
 | # | Problem | Cause | Fix |
-|---|---------|-------|-----|
+| --- | --- | --- | --- |
 | 1 | Device code sign-in failed (error `530035`) | Security defaults block the device code sign-in method | Disabled security defaults (turned out to be optional, see takeaways) |
 | 2 | `New-AzResourceGroup` failed with an MFA error | Azure requires MFA to create, update or delete resources from PowerShell/CLI | Register MFA and sign in with it |
 | 3 | Couldn't register MFA on my Gmail account | Gmail login is a personal Microsoft account, not a work/school account | Created a new cloud-only user (`LabAdmin`) in my directory and made it Owner |
@@ -63,7 +63,7 @@ user in the tenant first.
    - Username: `labadmin@<your-domain>.onmicrosoft.com`
 2. Give it access to the subscription:
    `Subscriptions → Personal-Lab → Access control (IAM) → Add → Add role assignment → Owner → LabAdmin → Review + assign`
-3. Sign in as `LabAdmin` in an InPrivate window and register MFA by adding **Microsoft Authenticator** at https://mysignins.microsoft.com/security-info
+3. Sign in as `LabAdmin` in an InPrivate window and register MFA by adding **Microsoft Authenticator** at <https://mysignins.microsoft.com/security-info>
 
 ### 5. Reconnect as the new user
 

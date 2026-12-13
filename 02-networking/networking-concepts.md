@@ -17,15 +17,15 @@
 3. Shared NSG for both the web and db servers (nsg-dev-eus2-shared)
     - NSGs are attached to the network interface or the subnet
     - Instead of separate NSGs attached to the network interfaces of each individual VM, we can setup a shared NSG for a Vnet that is attached to the required subnets
-    - So now, we will have a central NSG that can be updated on any of the rules that is needed for the VMs and then this NSG is attached to the web and db subnets   
+    - So now, we will have a central NSG that can be updated on any of the rules that is needed for the VMs and then this NSG is attached to the web and db subnets
 
 4. NSG attached to subnet vs network interface
     - If the shared-NSG is attached to the web subnet and the web-vm-nsg is attached to the web-vm network interface, the rules need to match in both layers for it to work.
     - For example: If AllowHttpInternet rule is added to the shared NSG but not present in the web-nsg attached to the network interface, access through http://{web-vm-public-ip} wont work, this is because, first the rule attached in the subnet is checked, then the rule attached to the network interface is checked, as the nsg at the network interface has no rule allowing http traffic, the request wont go through.
-    
+
 5. Application Security Group
     - Why use it: It acts as a tag for a VM instead of its private IP. When adding rules in the NSG, instead of giving the private IP of the VM, we can use the associated application security group. This is helpful as private IPs can change(if not static) and we would have to update the NSG rule every time the IP changes.
-    - Setup: 
+    - Setup:
         - 1 ASG for web-vm (asg-dev-eus2-web)
         - 1 ASG for db-vm (asg-dev-eus2-db)
         - Add each ASG to their respective VMs
@@ -38,7 +38,7 @@
 
 7. Virtual Network Peering
     - Used for connecting two virtual networks via the microsoft backbone network
-    - If we have two Vnets in the same region, by default the VMs inside each Vnet can't communicate with each other. 
+    - If we have two Vnets in the same region, by default the VMs inside each Vnet can't communicate with each other.
     - Once we add a peering link between the two Vnets, the communication between the two VMs in the two separate VNets becomes possible via the microsoft backbone network
 
 8. Azure Bastion
@@ -56,7 +56,7 @@
         - Connection Monitor: monitor specific connection test cases between a source and destination (eg: http connection between two VMs, frequency=every 30 seconds, sucess threshold=10% checks failed (ie; if 10% checks fail, it will report as failure))
         - IP flow verify: verify if packets can flow inbound or outbound to a particular port in a VM from the port of a remote VM
         - NSG Diagnostics: to test network security group rules actually work or not
-        - Next hop: find the intermediate route between a source and destination 
+        - Next hop: find the intermediate route between a source and destination
         - Flow logs: stores all connection flow details to a specified vnet/snet/vm in a storage account
 
 10. User Defined Routes

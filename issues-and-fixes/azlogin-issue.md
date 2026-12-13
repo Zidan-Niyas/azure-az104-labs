@@ -17,7 +17,7 @@
 - A Windows sign-in popup appeared and listed only my personal Gmail-based Microsoft account.
 - Clicking **Add account** and entering `labadmin@<tenant>.onmicrosoft.com` gave:
 
-```
+```text
 That Microsoft account doesn't exist. Enter a different account or get a new one.
 ```
 

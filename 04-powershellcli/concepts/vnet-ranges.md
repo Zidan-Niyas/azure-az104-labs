@@ -1,9 +1,9 @@
 # VNet Ranges
 
 - Azure doesn't enforce it, but VNets should use private (RFC 1918) ranges:
-    - 10.0.0.0/8
-    - 172.16.0.0/12
-    - 192.168.0.0/16
+  - 10.0.0.0/8
+  - 172.16.0.0/12
+  - 192.168.0.0/16
 - These are pools. Each VNet gets a smaller non-overlapping slice, e.g. 10.0.0.0/16, 10.10.0.0/16, 10.20.0.0/16
 - Don't use a huge range like /8 for one VNet, it uses up the whole pool
 - Fallback pool: 100.64.0.0/10 (RFC 6598), treated as private in Azure

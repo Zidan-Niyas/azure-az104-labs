@@ -1,22 +1,24 @@
 # Two-Tier Architecture
 
 ## Architecture
+
 - Subscription: Personal Lab
 - Region: East US 2
 - Resource Group: rg-dev-eus2
 - 1 virtual network (vnet-dev-eus2-01)
 - 2 subnets:
-    - web subnet (snet-dev-eus2-web-01)
-    - db subnet (snet-dev-eus2-db-01)
+  - web subnet (snet-dev-eus2-web-01)
+  - db subnet (snet-dev-eus2-db-01)
 - 2 Virtual Machines
-    - web-01 (in web subnet, with public IP)
-    - db-01 (in db subnet, no public IP)
+  - web-01 (in web subnet, with public IP)
+  - db-01 (in db subnet, no public IP)
 - 1 shared Network Security Group (nsg-dev-eus2-shared)
 - 2 Application Security Groups
-    - web ASG (asg-dev-eus2-web)
-    - db ASG (db-dev-eus2-db)
+  - web ASG (asg-dev-eus2-web)
+  - db ASG (db-dev-eus2-db)
 
-# Setup
+## Setup
+
 - Two VMs: 1 web-VM &  1 db-VM
 - web-01 has a public IP and is accessible from the internet via HTTP
 - db-01 has no public IP and is blocked from the public internet

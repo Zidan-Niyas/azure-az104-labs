@@ -10,11 +10,11 @@
     - vm-source-01
     - vm-target-01
 4. 1 shared NSG for all 3 subnets
-5. Route table 
+5. Route table
     - 1 route set for routing all traffic inside the VNet into vm-central-01
 
-
 ## Working
+
 - Setup: 1 vnet with 3 subnets, each with 1 vm
 - Goal: route traffic from the source-vm to the target-vm via the central-vm
 - The target-vm is an nginx server
