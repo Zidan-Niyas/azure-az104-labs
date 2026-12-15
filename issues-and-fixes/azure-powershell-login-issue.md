@@ -86,3 +86,13 @@ Running `createResourceGroup.ps1` created the resource group.
 - **I didn't actually need device code.** `az login` (browser sign-in) worked while security defaults were still on, so disabling them wasn't necessary for these labs.
 - **Azure PowerShell and Azure CLI keep separate logins.** Being signed in with `az login` doesn't sign you in for `New-AzResourceGroup`. You also need `Connect-AzAccount`.
 - **If `Get-AzSubscription` is empty after signing in**, the user has no role on the subscription. Add one under IAM and sign in again.
+
+
+## Only way to connect using MFA directly
+- **Do Connect-AzAccount -TenantID <tenantid> --UseDeviceAuthentication**, this will log you in, but creating a resource will throw an error with a msg like:
+```powershell
+Run the cmdlet below to authenticate interactively; additional parameters may be added as needed.
+
+Connect-AzAccount -Tenant (Get-AzContext).Tenant.Id -ClaimsChallenge "some-value"
+```
+- **Use this connection command and connect using MFA**, this will allow you to create resource now.
