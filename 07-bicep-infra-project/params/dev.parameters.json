@@ -3,6 +3,7 @@
   "contentVersion": "1.0.0.0",
   "parameters": {
     "location": {"value": "eastus"},
+    "storageAccountName": {"value": "stazureinfrahub2026"},
     "vnet": {
         "value": {
             "name": "vnet-dev-eus",
