@@ -2,6 +2,8 @@ param location string
 param vnet object
 param storageAccountName string
 param nsg object
+param winWebVMConfig object
+param winWebVMAdminPassword string
 
 var nsgAttachments = [
   {
@@ -43,4 +45,19 @@ module sharednsg 'modules/security/nsg.bicep' = {
     rules: nsg.rules
     attachments: nsgAttachments
   }
+  dependsOn:[devnet]
+}
+
+module windowsWebVM 'modules/compute/windowsVm.bicep' = {
+  name: 'win-web-vm'
+  params: {
+    location: location
+    vmSize: winWebVMConfig.vmSize
+    count: winWebVMConfig.count
+    baseName: winWebVMConfig.baseName
+    adminUsername: winWebVMConfig.adminUsername
+    adminPassword: winWebVMAdminPassword
+    subnetID: devnet.outputs.subnetID[0].id
+  }
+  dependsOn: [sharednsg]
 }

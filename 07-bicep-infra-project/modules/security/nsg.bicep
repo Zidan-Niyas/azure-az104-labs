@@ -20,14 +20,15 @@ resource nsg 'Microsoft.Network/networkSecurityGroups@2024-10-01'= {
   }
 }
 
-resource subnetAssoc 'Microsoft.Network/virtualNetworks/subnets@2026-05-01' = [
+@batchSize(1)
+resource subnetAssoc 'Microsoft.Network/virtualNetworks/subnets@2025-09-01' = [
   for a in attachments: {
     name:'${a.vnetName}/${a.subnetName}'
     properties: {
-    addressPrefix: a.addressPrefix
-    networkSecurityGroup: {
-      id: nsg.id
+      addressPrefix: a.addressPrefix
+      networkSecurityGroup: {
+        id: nsg.id
+      }
     }
-  }
   }
 ]

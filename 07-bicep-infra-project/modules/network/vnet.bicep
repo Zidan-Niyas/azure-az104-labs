@@ -26,3 +26,10 @@ resource vnet 'Microsoft.Network/virtualNetworks@2026-03-01' = {
     ]
   }
 }
+
+output subnetID array = [
+  for s in subnets: {
+    name: s.name
+    id: resourceId('Microsoft.Network/virtualNetworks/subnets', name, s.name)
+  }
+]

@@ -2,6 +2,22 @@
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
   "contentVersion": "1.0.0.0",
   "parameters": {
+    "winWebVMAdminPassword": {
+        "reference": {
+            "keyVault": {
+                "id": "/subscriptions/ee608209-15f8-47f1-84d9-17cf7eb25737/resourceGroups/rg-az104-dev-eus/providers/Microsoft.KeyVault/vaults/azvault2026"
+            },
+            "secretName": "web-vm-admin-password"
+        }
+    },
+    "winWebVMConfig": {
+        "value": {
+            "vmSize": "Standard_F1als_v7",
+            "adminUsername": "azureadmin",
+            "count": 2,
+            "baseName": "dev-web"
+        }
+    },
     "location": {"value": "eastus"},
     "storageAccountName": {"value": "stazureinfrahub2026"},
     "vnet": {
