@@ -3,6 +3,20 @@ param vnet object
 param storageAccountName string
 param nsg object
 
+var nsgAttachments = [
+  {
+    vnetName: vnet.name
+    subnetName: vnet.subnets[0].name
+    addressPrefix: vnet.subnets[0].addressPrefix
+  }
+  {
+    vnetName: vnet.name
+    subnetName: vnet.subnets[1].name
+    addressPrefix: vnet.subnets[1].addressPrefix
+  }
+]
+
+
 module devnet 'modules/network/vnet.bicep' = {
   name: 'dev-vnet'
   params: {
@@ -27,5 +41,6 @@ module sharednsg 'modules/security/nsg.bicep' = {
     location: location
     name: nsg.name
     rules: nsg.rules
+    attachments: nsgAttachments
   }
 }
