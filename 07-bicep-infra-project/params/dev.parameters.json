@@ -2,6 +2,12 @@
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
   "contentVersion": "1.0.0.0",
   "parameters": {
+    "bastion": {
+        "value": {
+            "pipName": "pip-bastion-az104-dev",
+            "name": "bas-az104-dev-eus"
+        }
+    },
     "winWebVMAdminPassword": {
         "reference": {
             "keyVault": {
@@ -25,14 +31,9 @@
             "name": "vnet-dev-eus",
             "addressPrefixes": ["10.0.0.0/16"],
             "subnets": [
-                {
-                    "name": "snet-dev-eus-web-01",
-                    "addressPrefix": "10.0.0.0/24"
-                },
-                {
-                    "name": "snet-dev-eus-db-01",
-                    "addressPrefix": "10.0.1.0/24"
-                }
+                {"name": "snet-dev-eus-web-01", "addressPrefix": "10.0.0.0/24"},
+                {"name": "snet-dev-eus-db-01", "addressPrefix": "10.0.1.0/24"},
+                {"name": "AzureBastionSubnet", "addressPrefix": "10.0.2.0/24" }
             ]
         }
     },

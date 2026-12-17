@@ -3,6 +3,9 @@ param vnet object
 param storageAccountName string
 param nsg object
 param winWebVMConfig object
+param bastion object
+
+@secure()
 param winWebVMAdminPassword string
 
 var nsgAttachments = [
@@ -58,6 +61,27 @@ module windowsWebVM 'modules/compute/windowsVm.bicep' = {
     adminUsername: winWebVMConfig.adminUsername
     adminPassword: winWebVMAdminPassword
     subnetID: devnet.outputs.subnetID[0].id
+  }
+  dependsOn: [sharednsg]
+}
+
+module bastionPubIP 'modules/network/publicIp.bicep' = {
+  name: 'bastion-public-ip'
+  params: {
+    location: location
+    name: bastion.pipName
+    sku: 'Standard'
+    allocation: 'Static'
+  }
+}
+
+module bastionHost 'modules/security/bastion.bicep' = {
+  name: 'bastion-host'
+  params: {
+    name: bastion.name
+    location: location
+    pubIpID: bastionPubIP.outputs.publicIPID
+    subnetID: devnet.outputs.subnetID[2].id
   }
   dependsOn: [sharednsg]
 }
