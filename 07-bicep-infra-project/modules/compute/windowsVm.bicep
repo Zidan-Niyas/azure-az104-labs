@@ -1,3 +1,10 @@
+@description('URI to the script file (e.g., SAS URL from Storage or a raw GitHub URL)')
+param scriptUri string
+
+@secure()
+@description('Command to execute on the VM after the file is downloaded')
+param scriptCommand string = 'powershell -ExecutionPolicy Bypass -File .\\setup-iis.ps1'
+
 @description('Size of the VM')
 param vmSize string
 
@@ -73,3 +80,26 @@ resource vm 'Microsoft.Compute/virtualMachines@2026-04-01' = [for (vmName,i) in 
     }
   }
 }] 
+
+
+resource vmCse 'Microsoft.Compute/virtualMachines/extensions@2023-09-01' = [
+  for i in range(0, length(vmNames)): {
+    name: 'cse-init'                      
+    location: location
+    parent: vm[i]                        
+    properties: {
+      publisher: 'Microsoft.Compute'
+      type: 'CustomScriptExtension'
+      typeHandlerVersion: '1.10'
+      autoUpgradeMinorVersion: true
+      settings: {
+        fileUris: [
+          scriptUri                       
+        ]
+      }
+      protectedSettings: {
+        commandToExecute: scriptCommand   
+      }
+    }
+  }
+]

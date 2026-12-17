@@ -61,6 +61,8 @@ module windowsWebVM 'modules/compute/windowsVm.bicep' = {
     adminUsername: winWebVMConfig.adminUsername
     adminPassword: winWebVMAdminPassword
     subnetID: devnet.outputs.subnetID[0].id
+    scriptUri: winWebVMConfig.scriptUri
+    scriptCommand: 'powershell -ExecutionPolicy Bypass -File .\\setup-iis.ps1'
   }
   dependsOn: [sharednsg]
 }

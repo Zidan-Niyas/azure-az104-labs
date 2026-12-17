@@ -21,7 +21,8 @@
             "vmSize": "Standard_F1als_v7",
             "adminUsername": "azureadmin",
             "count": 2,
-            "baseName": "dev-web"
+            "baseName": "dev-web",
+            "scriptUri": "https://stazureinfrahub2026.blob.core.windows.net/scripts/setup-iis.ps1?sp=r&st=2026-12-17T04:55:12Z&se=2026-12-17T13:10:12Z&spr=https&sv=2026-02-06&sr=b&sig=vaXqP8XoV3Q%2F3da0Smzi6aJSGX3g59fM78TrDgA4Gyw%3D"
         }
     },
     "location": {"value": "eastus"},
