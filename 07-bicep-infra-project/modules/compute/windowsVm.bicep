@@ -1,5 +1,5 @@
 @description('URI to the script file (e.g., SAS URL from Storage or a raw GitHub URL)')
-param scriptUri string
+param scriptUrl string
 
 @secure()
 @description('Command to execute on the VM after the file is downloaded')
@@ -100,7 +100,7 @@ resource vmCse 'Microsoft.Compute/virtualMachines/extensions@2023-09-01' = [
       autoUpgradeMinorVersion: true
       settings: {
         fileUris: [
-          scriptUri                       
+          scriptUrl          
         ]
       }
       protectedSettings: {

@@ -14,9 +14,9 @@
     "winWebVMAdminPassword": {
         "reference": {
             "keyVault": {
-                "id": "/subscriptions/ee608209-15f8-47f1-84d9-17cf7eb25737/resourceGroups/rg-az104-dev-eus/providers/Microsoft.KeyVault/vaults/azvault2026"
+                "id": "/subscriptions/ee608209-15f8-47f1-84d9-17cf7eb25737/resourceGroups/rg-az104-dev-eus/providers/Microsoft.KeyVault/vaults/azinfravault2026"
             },
-            "secretName": "web-vm-admin-password"
+            "secretName": "win-webadmin-pass"
         }
     },
     "winWebVMConfig": {
@@ -25,7 +25,23 @@
             "adminUsername": "azureadmin",
             "count": 2,
             "baseName": "dev-web",
-            "scriptUri": "https://stazureinfrahub2026.blob.core.windows.net/scripts/setup-iis.ps1?sp=r&st=2026-12-17T04:55:12Z&se=2026-12-17T13:10:12Z&spr=https&sv=2026-02-06&sr=b&sig=vaXqP8XoV3Q%2F3da0Smzi6aJSGX3g59fM78TrDgA4Gyw%3D"
+            "scriptUrl": "https://stazureinfrahub2026.blob.core.windows.net/scripts/setup-iis.ps1?sp=r&st=2026-12-18T05:11:45Z&se=2026-12-18T13:26:45Z&spr=https&sv=2026-02-06&sr=b&sig=f%2B7AoWSam13%2B38SYgFezLhSTuK4YpLc1Wbg%2FYQqaL5M%3D"
+        }
+    },
+    "linuxVMAdminPassword": {
+        "reference": {
+            "keyVault": {
+                "id": "/subscriptions/ee608209-15f8-47f1-84d9-17cf7eb25737/resourceGroups/rg-az104-dev-eus/providers/Microsoft.KeyVault/vaults/azinfravault2026"
+            },
+            "secretName": "linux-admin-pass"
+        }
+    },
+    "linuxVMConfig": {
+        "value": {
+            "vmSize": "Standard_F1als_v7",
+            "adminUsername": "linuxadmin",
+            "count": 1,
+            "baseName": "test-app"
         }
     },
     "location": {"value": "eastus"},
@@ -38,6 +54,15 @@
                 {"name": "snet-dev-eus-web-01", "addressPrefix": "10.0.0.0/24"},
                 {"name": "snet-dev-eus-db-01", "addressPrefix": "10.0.1.0/24"},
                 {"name": "AzureBastionSubnet", "addressPrefix": "10.0.2.0/24" }
+            ]
+        }
+    },
+    "testvnet": {
+        "value": {
+            "name": "vnet-test-eus",
+            "addressPrefixes": ["10.1.0.0/16"],
+            "subnets": [
+                {"name": "snet-test-eus-app-01", "addressPrefix": "10.1.0.0/24"}
             ]
         }
     },

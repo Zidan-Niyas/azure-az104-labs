@@ -5,9 +5,14 @@ param nsg object
 param winWebVMConfig object
 param bastion object
 param ilb object
+param linuxVMConfig object
+param testvnet object
 
 @secure()
 param winWebVMAdminPassword string
+
+@secure()
+param linuxVMAdminPassword string
 
 var nsgAttachments = [
   {
@@ -19,6 +24,11 @@ var nsgAttachments = [
     vnetName: vnet.name
     subnetName: vnet.subnets[1].name
     addressPrefix: vnet.subnets[1].addressPrefix
+  }
+  {
+    vnetName: testvnet.name
+    subnetName: testvnet.subnets[0].name
+    addressPrefix: testvnet.subnets[0].addressPrefix
   }
 ]
 
@@ -71,7 +81,7 @@ module windowsWebVM 'modules/compute/windowsVm.bicep' = {
     adminUsername: winWebVMConfig.adminUsername
     adminPassword: winWebVMAdminPassword
     subnetID: devnet.outputs.subnetID[0].id
-    scriptUri: winWebVMConfig.scriptUri
+    scriptUrl: winWebVMConfig.scriptUrl
     scriptCommand: 'powershell -ExecutionPolicy Bypass -File .\\setup-iis.ps1'
     backendPoolID: internalLB.outputs.backendPoolId
   }
@@ -95,6 +105,30 @@ module bastionHost 'modules/security/bastion.bicep' = {
     location: location
     pubIpID: bastionPubIP.outputs.publicIPID
     subnetID: devnet.outputs.subnetID[2].id
+  }
+  dependsOn: [sharednsg]
+}
+
+module testnet 'modules/network/vnet.bicep' = {
+  name: 'test-vnet'
+  params: {
+    name: testvnet.name
+    location: location
+    addressPrefixes: testvnet.addressPrefixes
+    subnets: testvnet.subnets
+  }
+}
+
+module linuxVM 'modules/compute/linuxVm.bicep' = {
+  name: 'linux-test-vm'
+  params: {
+    location: location
+    vmSize: linuxVMConfig.vmSize
+    count: linuxVMConfig.count
+    baseName: linuxVMConfig.baseName
+    adminUsername: linuxVMConfig.adminUsername
+    adminPassword: linuxVMAdminPassword
+    subnetID: testnet.outputs.subnetID[0].id
   }
   dependsOn: [sharednsg]
 }
