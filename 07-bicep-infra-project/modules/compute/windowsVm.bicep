@@ -27,6 +27,9 @@ param baseName string
 @description('Target Subnet resource ID for attaching the NIC')
 param subnetID string
 
+@description('ID of the Internal LB backend pool for adding the NIC to the backend pool of the LB')
+param backendPoolID string
+
 var indexes = [for i in range(1,count):i]
 var vmNames = [for index in indexes:'vm-${baseName}-${index}']
 var nicNames = [for index in indexes:'nic-${baseName}-${index}']
@@ -42,6 +45,9 @@ resource nics 'Microsoft.Network/networkInterfaces@2025-09-01' = [for (nicName,i
         properties: {
           privateIPAllocationMethod: 'Dynamic'
           subnet: {id: subnetID}
+          loadBalancerBackendAddressPools: [
+            {id: backendPoolID}
+          ]
         }
       }
     ]

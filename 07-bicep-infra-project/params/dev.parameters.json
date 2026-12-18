@@ -2,6 +2,9 @@
   "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
   "contentVersion": "1.0.0.0",
   "parameters": {
+    "ilb": {
+        "value": { "lbName": "ilb-dev-eus-01"}
+    },
     "bastion": {
         "value": {
             "pipName": "pip-bastion-az104-dev",

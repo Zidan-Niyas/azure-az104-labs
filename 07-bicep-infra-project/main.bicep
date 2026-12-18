@@ -4,6 +4,7 @@ param storageAccountName string
 param nsg object
 param winWebVMConfig object
 param bastion object
+param ilb object
 
 @secure()
 param winWebVMAdminPassword string
@@ -51,6 +52,15 @@ module sharednsg 'modules/security/nsg.bicep' = {
   dependsOn:[devnet]
 }
 
+module internalLB 'modules/network/internalLB.bicep' = {
+  name: 'internal-LB'
+  params: {
+    lbName: ilb.lbname
+    location: location
+    subnetId: devnet.outputs.subnetID[0].id
+  }
+}
+
 module windowsWebVM 'modules/compute/windowsVm.bicep' = {
   name: 'win-web-vm'
   params: {
@@ -63,6 +73,7 @@ module windowsWebVM 'modules/compute/windowsVm.bicep' = {
     subnetID: devnet.outputs.subnetID[0].id
     scriptUri: winWebVMConfig.scriptUri
     scriptCommand: 'powershell -ExecutionPolicy Bypass -File .\\setup-iis.ps1'
+    backendPoolID: internalLB.outputs.backendPoolId
   }
   dependsOn: [sharednsg]
 }
