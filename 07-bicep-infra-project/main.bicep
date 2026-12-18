@@ -7,6 +7,8 @@ param bastion object
 param ilb object
 param linuxVMConfig object
 param testvnet object
+param localVnetName string
+param remoteVnetName string
 
 @secure()
 param winWebVMAdminPassword string
@@ -131,4 +133,14 @@ module linuxVM 'modules/compute/linuxVm.bicep' = {
     subnetID: testnet.outputs.subnetID[0].id
   }
   dependsOn: [sharednsg]
+}
+
+module vnetPeering 'modules/network/vnetpeering.bicep' = {
+  name: 'vnet-peering-dev-to-test'
+  params: {
+    localVnetName: localVnetName
+    remoteVnetName: remoteVnetName
+    localVnetId: devnet.outputs.vnetID
+    remoteVnetId: testnet.outputs.vnetID
+  }
 }

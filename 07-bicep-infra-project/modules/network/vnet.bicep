@@ -33,3 +33,5 @@ output subnetID array = [
     id: resourceId('Microsoft.Network/virtualNetworks/subnets', name, s.name)
   }
 ]
+
+output vnetID string = vnet.id
