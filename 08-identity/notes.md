@@ -28,3 +28,9 @@
 - We can create two types of groups : Security groups & Microsoft 365 groups
 - We can assign licenses to a group of people using this
 - Nested groups don't get the licenses from their parent groups (important point)
+
+## Self Service Password Reset (SSPR)
+- Needs a non-admin user
+- Can only be enabled for a group (security or microsoft365 group)
+- Can use authenticationm steps required for the reset to be 1 or 2 (email and phone)
+- A user part of the group with SSPR enabled can reset their password themselves
