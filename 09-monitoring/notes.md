@@ -10,3 +10,10 @@
 ## VM Insights
 - You can setup vm insights from Monitor -> Virtual insights -> Configure Insights -> Enable insights for the required VM
 - Then we can view OS level insights (CPU, memory, disk, iops etc) from monitoring section of a VM
+
+## Backup
+- We can take backups of a VM by taking a snapshot and saving it in the Recovery Service Vault
+- How to setup backup for a VM:
+    - Create a Recovery Service Vault (Backup and Site Recovery service)
+    - From the VM -> Backup -> Choose the created vault -> Create backup setup (with required configurations like time period etc.)
+- Soft delete enabled in recovery service vault makes the backup data present even if we delete the backup data from the vault (this is necessary security feature for production systems)
