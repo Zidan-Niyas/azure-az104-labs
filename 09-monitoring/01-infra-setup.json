@@ -213,7 +213,7 @@
             "autoUpgradeMinorVersion": true,
             "settings": {
             "fileUris": [
-                "https://stazurehub2026.blob.core.windows.net/scripts/setup-iis.ps1?sp=r&st=2026-12-23T01:27:19Z&se=2026-12-23T09:42:19Z&spr=https&sv=2026-02-06&sr=b&sig=AE2UNikQ0OE4%2BvzOWus4ZrVONfqc%2Bw9uqs67KttR%2BGk%3D"
+                "https://stazurehub2026.blob.core.windows.net/scripts/setup-iis.ps1?sp=r&st=2026-12-24T01:27:22Z&se=2026-12-24T09:42:22Z&spr=https&sv=2026-02-06&sr=b&sig=wlDUEchlHJMz1%2BSEkQZg49RwSBf5%2FPcnmjLKNEs%2BHOw%3D"
             ]
             },
             "protectedSettings": {
