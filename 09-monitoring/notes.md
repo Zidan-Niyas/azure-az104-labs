@@ -37,3 +37,20 @@
 - Choose the logs you want to send
 - Choose the "Log Analytics Workspace" you want to stream the logs to
 - Save (initial push can take upto ~24 hours)
+
+## Azure Site Recovery
+- Why use it?
+    - Normal backup takes time and we dont get the latest version of the data
+    - Azure Site Recovery is a continuous replication service of a VM to another region
+    - This is better for Recovery Point Objective and Recovery Time Objective
+    ie; The recovery is instant and the data will be the latest
+- Downsides
+    - Cost; as we are always keeping a standby replica VM, the storage costs, the bandwidth cost of having to stream every new data from the primary onto the standby will cost more compared to just having a backup 
+- How to set it up
+    - Go to VM -> Disaster Recovery -> Add and configure Site Recovery settings
+- How do we do a Failover?
+    - Consider we have VM-DEV-1 in EAST-US location
+    - Then we setup site reecovery for this VM in WEST-US
+    - If the VM-DEV-1 goes down and we need this critical workload up again in EAST-US, we can start a failover with the replicated site recovery disk in WEST-US
+    - This creates a new VM in our desired location/resource-group with the replicated disk attached
+    - So we get instant recovery of the critical workload up and running again evern during a crash
