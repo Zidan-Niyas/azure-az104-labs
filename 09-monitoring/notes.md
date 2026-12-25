@@ -54,3 +54,15 @@
     - If the VM-DEV-1 goes down and we need this critical workload up again in EAST-US, we can start a failover with the replicated site recovery disk in WEST-US
     - This creates a new VM in our desired location/resource-group with the replicated disk attached
     - So we get instant recovery of the critical workload up and running again evern during a crash
+
+## Backup Vault
+ - Why use Backup Vault instead of Recovery Service Vault?
+    - It is used for backup of Azure Blobs, Disks, Database, Kubernetes Clusters (AKS)
+    - It has enhanced security for your critical data
+    - It has Role-Based-Access-Control (RBAC)
+    - Gives us data isolation
+- Required roles for the backup vault:
+    - Disk Backup Reader
+    - Disk Snapshot Contributor
+    - Storage Account Backup Contributor
+- A backup vault creates a "Managed Identity" by default when the service is created, so we can attach the required roles to this service
