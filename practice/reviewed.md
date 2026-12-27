@@ -1,5 +1,7 @@
 # Questions that have been reviewed after getting it wrong
 
+## Test - 1
+
 1. [Governance] A storage account has a ReadOnly lock. A user with the Contributor role tries to view its access keys and fails. Why?
 
 2. [Storage] Data must survive both a zone failure and a region outage, and be readable from the secondary region without a failover. Which redundancy should you choose? (What is RA-GZRS)
@@ -17,3 +19,29 @@
 8. [Networking] VMs must reach a storage account through a private IP address from your VNet's address space. What should you configure?
 
 9. [Networking] Only Subnet1 should access a storage account. A private IP is not needed, and there must be no extra cost. What should you use?
+
+## Test - 2
+
+1. [Identity] Users with department = Sales must be added to a group automatically. What do you need?
+
+2. [Storage] You must copy 2 TB of blobs between storage accounts from a script. Which tool fits best? (azcopy, azure data box and azure file sync)
+
+3. [Storage] You want to configure object replication between two storage accounts. What must be enabled? (versioning and changing feed on source?)
+
+4. [Compute] A containerised HTTP API must scale to zero when idle, without managing Kubernetes. What should you use? (Azure Container Apps vs Azure Container Instances)
+
+5. [Networking] How many IP addresses can you assign to resources in a /28 subnet? (azure reserves 5 addresses in each subnet)
+
+6. [Networking] You need to find which NSG rule is blocking a specific connection to a VM. Which Network Watcher tool? (next hop vs ip flow verify)
+
+## Test - 3
+
+1. [Identity] A group has a dynamic membership rule. An admin wants to add one extra user who does not match it. What should they do?
+
+2. [Identity] A consultant from another company needs access to your resources using their own work account. What should you do?
+
+3. [Compute] An App Service app must make outbound calls to a private VM in a VNet. What should you configure?
+
+4. [Networking] A VM cannot reach an on-premises network. You suspect a wrong route. Which Network Watcher tool checks this?
+
+5. [Networking] Spoke VNets must use the VPN gateway in a peered hub VNet. Which peering settings are needed?
