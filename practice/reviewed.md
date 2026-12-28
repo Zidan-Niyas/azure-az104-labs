@@ -45,3 +45,13 @@
 4. [Networking] A VM cannot reach an on-premises network. You suspect a wrong route. Which Network Watcher tool checks this?
 
 5. [Networking] Spoke VNets must use the VPN gateway in a peered hub VNet. Which peering settings are needed?
+
+## Test - 4
+
+1. Health probes pass, but internet clients can't reach the web tier through the Standard Load Balancer. What is most likely missing?
+
+2. What record should point the apex tailspin.example at Traffic Manager? (what is apex?, Difference between CNAME, alias A, plain A record and NS Record)
+
+3. You change the cloud-init script in the scale set model. Existing instances must get the new setup. What should you do? (what is reimaging a vm?)
+
+4. A Modify policy adds a tag to new resources, but existing ones lack it. What should you do? (remediation task)

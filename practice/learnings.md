@@ -4,7 +4,7 @@
 
 1. Dynamic group allocation based on user attributes requires --> a dynamic security group which required Entra ID P1 subscription
 2. AzCopy needs to be used for bulk copy of blobs between storage accounts
-3. Object replication between 2 storage accounts require --> versioning on both and change feed on source
+3. Object replication between 2 storage accounts require --> versioning on both and change feed on source. Change feed is the log of the changes made to the blobs in the storage account, so only these changes need to be replicated accross to the other storage account.
 4. Azure container in stances are for managing single containers, Azure Container Apps let you autoscale containers (even to 0) without using kubernetes services
 5. For a subnet, 5 addresses are reserved by azure, so /28 will give 11 addresses (16-5)
 6. IP Flow Verify tool tells us the allow or deny rules from NSGs
@@ -25,3 +25,18 @@
     allow gateway transit --> on the hub
     use remote gateways --> on the spoke
 8. For a file server to hold its frequently-used files locally, and keep the rest on Azure, "Azure File Sync with cloud tiering" needs to be setup
+
+## Test-4
+
+1. Standard Load Balancers only forward the traffic, the IP will be of the client itself, not the Load Balancer's when it reaches the VM that sits behind the LB. So, for resolving client requests from the internet via the LB, the NSG rule of the VM needs to allow web traffic, otherwise the request is blocked.
+2. A Standard Load Balancer works at layer 4 (TCP/UDP), so it routes based on IP or port
+3. An Application Gateway works at layer 7 (HTTP/HTTPS), so it routes based on the URL path or hostname
+4. DNS Record types:
+    A record: name -> IP address
+    Alias A record(only for public zones): name -> azure resource (eg:- pip resource)
+    CNAME: name -> another name
+    NS: domain name -> nameserver for dns lookup
+5. The apex is the root domain (eg:- azurehub.com, whereas <www.azurehub.com> or api.azurehub.com are subdomains). The apex needs to have NS and SOA records, and a CNAME can't sit alongside other records (by default), so we cant't put a CNAME on the apex. So if we want the apex (root domain) to point at an azure resource (Eg:- Traffic Manager), we need to use an Alias A record.
+6. For setting up cloud-init in a running VM Scale Set, we should update the custom data or template (cloud-init script) for the scale set, then update the instances and reimage them. Reimaging means giving each VM a fresh OS Disk.
+7. Remediation Task: if we setup a Modify Policy but existing resources dont have this modification done, a remediation task fixes these existing resources and makes them compliant. "Audit" and "Deny" can't be remediated, so these need to be fixed by hand.
+8. A remediation task needs a managed identity on the policy assignment with the required role assignments, so that the remediation can be done
