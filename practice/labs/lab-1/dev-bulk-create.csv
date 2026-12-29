@@ -1,0 +1,5 @@
+Name [displayName] Required,User name [userPrincipalName] Required,Initial password [passwordProfile] Required
+Developer 1,dev1@muhdzidan007gmail.onmicrosoft.com,Example-Password-Only!1
+Developer 2,dev2@muhdzidan007gmail.onmicrosoft.com,Example-Password-Only!1
+Developer 3,dev3@muhdzidan007gmail.onmicrosoft.com,Example-Password-Only!1
+Developer 4,dev4@muhdzidan007gmail.onmicrosoft.com,Example-Password-Only!1
