@@ -10,11 +10,11 @@
 
 **Verification**
 
-- [ ] Signed in as the operator, you can deallocate a VM, and creating or deleting one is refused.
-- [ ] A developer sees nothing they can change outside the dev group.
-- [ ] The auditor can view but not edit.
-- [ ] Deploying to East US fails with a policy error.
-- [ ] A resource that existed before your tag policy now has the tag.
-- [ ] Deleting the shared resource group fails, but editing a resource in it works.
+- [X] Signed in as the operator, you can deallocate a VM, and creating or deleting one is refused.
+- [X] A developer sees nothing they can change outside the dev group.
+- [X] The auditor can view but not edit.
+- [X] Deploying to East US fails with a policy error.
+- [X] A resource that existed before your tag policy now has the tag.
+- [X] Deleting the shared resource group fails, but editing a resource in it works.
 
 **Explain back:** How do Azure RBAC roles differ from Entra ID roles? Why did existing resources need an extra step? What would a ReadOnly lock have broken?
