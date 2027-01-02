@@ -17,3 +17,7 @@
 - [X] The app’s identity can read blobs but cannot upload.
 
 **Explain back:** Which redundancy did you pick and why? What did object replication require? Why is Contributor not enough to read blob data with Entra ID?
+- I used object replication onto another account so that every blob gets a copy in another storage account
+- Object replication requires versioning on both storage accounts and change feed enabled on the source
+- Also, object replication works between containers inside a storage account based on object replication rules
+- Dedicated storage account reader role is needed for reading storage blobs, normal Reader role doesnt have the persmission for this
